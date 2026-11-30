@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
 import { company } from '../data/site';
 
 // Teksten er gjengitt fra NRBs rapport på www.nrbas.no/åpenhetsloven
@@ -59,6 +60,10 @@ const subject = encodeURIComponent('Informasjonskrav etter åpenhetsloven');
 
   <section class="section" style="padding-block:clamp(48px,6vw,88px)" aria-label="Hovedområder">
     <div class="container">
+      <figure class="band-photo" data-clip>
+        <Photo name="arbeidsforhold" ratio="21/9" class="crop-sm" parallax w={2400} h={1029} sizes="(min-width: 1376px) 1280px, 94vw"
+          alt="Bygningsarbeidere og rørleggere samlet til sikkerhetsgjennomgang på en byggeplass" />
+      </figure>
       <ul class="pillars">
         {pillars.map((p, i) => (
           <li class="pillar" data-reveal style={`--d:${i}`}>

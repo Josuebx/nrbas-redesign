@@ -32,6 +32,8 @@ export type Service = {
   text: string;
   tags: string[];
   icon: 'sanitar' | 'varme' | 'sprinkler' | 'vann' | 'total' | 'spreng' | 'grav' | 'bronn';
+  photo?: string;
+  alt?: string;
 };
 
 // «Pro og UTF» = prosjektering og utførelse
@@ -41,24 +43,32 @@ export const ownServices: Service[] = [
     text: 'Komplette sanitæranlegg – fra prosjektering til ferdig montert installasjon.',
     tags: ['PRO', 'UTF'],
     icon: 'sanitar',
+    photo: 'sanitar',
+    alt: 'Røropplegg for bad i nytt boligbygg med rør-i-rør og fordelerskap',
   },
   {
     title: 'Varme- og kuldeinstallasjoner',
     text: 'Vannbårne varme- og kjøleanlegg for store kommunale og private bygg.',
     tags: ['PRO', 'UTF'],
     icon: 'varme',
+    photo: 'varme',
+    alt: 'Teknisk rom med isolerte varme- og kjølerør, pumper og varmepumpe',
   },
   {
     title: 'Slukkeinstallasjoner',
     text: 'Sprinkler- og slukkeanlegg som sikrer bygg og mennesker mot brann.',
     tags: ['PRO', 'UTF'],
     icon: 'sprinkler',
+    photo: 'sprinkler',
+    alt: 'Røde sprinklerrør og sprinklerhoder i taket i en parkeringskjeller',
   },
   {
     title: 'Vannforsynings- og avløpsanlegg',
     text: 'Anlegg for vannforsyning og avløp, planlagt og utført etter gjeldende krav.',
     tags: ['PRO', 'UTF'],
     icon: 'vann',
+    photo: 'vann',
+    alt: 'Vanninntak med ventiler og avløpsrør i kjelleren i et stort bygg',
   },
 ];
 

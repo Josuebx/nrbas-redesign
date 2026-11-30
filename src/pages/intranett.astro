@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
 import { company } from '../data/site';
 
 const host = new URL(company.intranet).host;
@@ -35,6 +36,10 @@ const shortcuts = [
 
   <section class="section" aria-label="Gå til intranett">
     <div class="container">
+      <figure class="band-photo" data-clip>
+        <Photo name="team" ratio="21/9" class="crop-sm" parallax w={2400} h={1029} sizes="(min-width: 1376px) 1280px, 94vw"
+          alt="Tre rørleggere går gjennom tegninger på et nettbrett i et bygg under oppføring" />
+      </figure>
       <div class="portal">
         <div class="portal-main" data-reveal>
           <div>

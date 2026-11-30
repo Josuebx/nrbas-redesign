@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
 import { company, regions, ownServices, partnerServices, certifications } from '../data/site';
 ---
 <Base title="Norges Rørleggerbedrift AS – rørlegger for prosjektmarkedet">
@@ -27,13 +28,8 @@ import { company, regions, ownServices, partnerServices, certifications } from '
       </div>
 
       <figure class="hero-media" data-clip>
-        <div class="photo-frame" data-parallax>
-          <img src="/images/teknisk-rom.webp" width="1256" height="432" alt="Teknisk rom med slukkeanlegg, varmepumpe, varmtvannsbereder og isolerte rørføringer" fetchpriority="high" />
-        </div>
-        <figcaption class="photo-caption">
-          <span>Slukke-, varme- og sanitærinstallasjoner i teknisk rom.</span>
-          <span>Oslo · Akershus · Buskerud · Østfold</span>
-        </figcaption>
+        <Photo name="hero" ratio="21/9" class="crop-sm" eager parallax w={2400} h={1029} sizes="(min-width: 1376px) 1280px, 94vw"
+          alt="Rørleggere monterer isolerte rør og sprinklerledninger i himlingen i et stort offentlig bygg under oppføring" />
       </figure>
 
       <div class="facts" role="list">
@@ -50,7 +46,7 @@ import { company, regions, ownServices, partnerServices, certifications } from '
           <p>fagområder – egne og i samarbeid med partnere</p>
         </div>
         <div class="fact" role="listitem" data-reveal style="--d:3">
-          <div class="fact-num">PRO<sup>+</sup>UTF</div>
+          <div class="fact-num fact-num--text">PRO<sup>+</sup>UTF</div>
           <p>prosjektering og utførelse</p>
         </div>
       </div>
@@ -65,6 +61,20 @@ import { company, regions, ownServices, partnerServices, certifications } from '
         <p class="statement" data-words>
           Vi jobber primært med store kommunale og private byggeprosjekter – fra prosjektering til ferdig utført installasjon.
         </p>
+      </div>
+    </div>
+    <div class="container duo">
+      <figure class="duo-main" data-clip>
+        <Photo name="byggeplass" ratio="3/2" w={2400} h={1600} sizes="(min-width: 900px) 62vw, 94vw"
+          alt="Stort kommunalt byggeprosjekt under oppføring med tårnkraner og stillas en klar høstmorgen" />
+      </figure>
+      <figure class="duo-side" data-clip>
+        <Photo name="detalj" ratio="3/4" w={1800} h={2400} sizes="(min-width: 900px) 30vw, 94vw"
+          alt="Rørlegger presser en kobberkobling i en teknisk sjakt" />
+      </figure>
+    </div>
+    <div class="container about-grid">
+      <div class="about-body">
         <p class="regions-title" data-reveal>Der vi jobber</p>
         <ul class="regions" aria-label="Områder vi dekker">
           {regions.map((r, i) => (
@@ -100,13 +110,21 @@ import { company, regions, ownServices, partnerServices, certifications } from '
       <ul class="cards">
         {ownServices.map((s, i) => (
           <li class="card" data-reveal style={`--d:${i}`}>
-            <Icon name={s.icon} size={48} />
+            <Photo name={s.photo} ratio="4/3" class="card-photo" w={2400} h={1800} sizes="(min-width: 1080px) 25vw, (min-width: 600px) 50vw, 94vw" alt={s.alt} />
+            <Icon name={s.icon} size={36} />
             <h4>{s.title}</h4>
             <p>{s.text}</p>
             <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
           </li>
         ))}
       </ul>
+
+      <figure class="client-photo" data-clip>
+        <div class="photo" style="--ratio:1256/432">
+          <img src="/images/teknisk-rom.webp" width="1256" height="432" loading="lazy" decoding="async" alt="Teknisk rom med slukkeanlegg, varmepumpe, varmtvannsbereder og isolerte rørføringer" />
+        </div>
+        <figcaption>Slukke-, varme- og sanitærinstallasjoner i teknisk rom.</figcaption>
+      </figure>
 
       <div class="rows">
         <div class="group-title" data-reveal>
@@ -168,7 +186,7 @@ import { company, regions, ownServices, partnerServices, certifications } from '
         </div>
         <span class="teaser-foot"><span>Les redegjørelsen</span><span class="teaser-arrow"><Icon name="arrow" size={22} /></span></span>
       </a>
-      <a href="/intranett/" class="teaser" data-reveal style="--d:1">
+      <a href="/intranett/" class="teaser is-dark" data-reveal style="--d:1">
         <div>
           <Icon name="lock" size={44} />
           <h3>For ansatte</h3>
