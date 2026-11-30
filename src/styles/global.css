@@ -64,8 +64,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .display {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(42px, 6vw, 88px);
-  line-height: 1.0;
+  font-size: clamp(34px, 5.4vw, 80px);
+  line-height: 1.04;
   letter-spacing: -0.025em;
   color: var(--navy);
   text-wrap: balance;
@@ -398,7 +398,7 @@ a.cert:hover .cert-meta span { color: var(--navy); }
 .page-hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px var(--gutter); align-items: end; }
 .page-hero-grid > :first-child { grid-column: 1 / span 7; }
 .page-hero-grid > :last-child { grid-column: 9 / -1; }
-.page-hero .display { font-size: clamp(44px, 6vw, 88px); }
+.page-hero .display { font-size: clamp(34px, 5.4vw, 80px); }
 .subtitle-langs { margin-top: 18px; font-size: 15px; color: var(--muted); }
 
 .meta-card { display: grid; gap: 0; border: 1px solid var(--line-strong); }
@@ -470,7 +470,7 @@ a.cert:hover .cert-meta span { color: var(--navy); }
 /* ---------- Reveal ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
-.js .split-line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.js .split-line { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
 .js .split-line > span { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--l, 0) * 110ms + 100ms); }
 .js .is-visible .split-line > span { transform: none; }
 
