@@ -1,0 +1,42 @@
+---
+import { nav, company, certifications } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a href="/" class="footer-brand" aria-label="Til forsiden">
+        <img src="/images/nrb-logo-white.png" alt="Norges Rørleggerbedrift AS" width="864" height="288" loading="lazy" />
+      </a>
+      <div class="footer-cols">
+        <div>
+          <h2 class="footer-h">Meny</h2>
+          <ul>{nav.map((n) => <li><a href={n.href} class="link-line">{n.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Kontakt</h2>
+          <ul>
+            <li><a href={company.phoneHref} class="link-line">{company.phone}</a></li>
+            <li><a href={`mailto:${company.email}`} class="link-line">{company.email}</a></li>
+            <li><a href={company.mapsHref} class="link-line" target="_blank" rel="noopener">{company.address.join(', ')}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-h">Godkjenninger</h2>
+          <ul>
+            {certifications.map((c) => (
+              <li>{c.href ? <a href={c.href} class="link-line" target="_blank" rel="noopener">{c.name}</a> : <span>{c.name}</span>}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>{company.name} · Org nr {company.orgnr} · © {year} NRBAS</p>
+      <ul>
+        <li><span>Retningslinjer for personvern</span></li>
+        <li><span>Retningslinjer for informasjonskapsler</span></li>
+      </ul>
+    </div>
+  </div>
+</footer>

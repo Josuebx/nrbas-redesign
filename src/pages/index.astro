@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { company, regions, ownServices, partnerServices, certifications } from '../data/site';
+---
+<Base title="Norges Rørleggerbedrift AS – rørlegger for prosjektmarkedet">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-title" data-reveal>
+          <p class="label">Velkommen til NRB</p>
+          <h1 class="display" id="hero-title">
+            <span class="split-line"><span style="--l:0">Rørleggerarbeid</span></span>
+            <span class="split-line"><span style="--l:1">for store bygg­prosjekter.</span></span>
+          </h1>
+        </div>
+        <div class="hero-side">
+          <p class="lead" data-reveal style="--d:3">
+            Norges Rørleggerbedrift AS har over 25 års erfaring i bransjen, og har sitt hovedfokus mot prosjektmarkedet.
+          </p>
+          <div class="hero-actions" data-reveal style="--d:4">
+            <a href="#kontakt" class="btn btn-primary"><span>Kontakt oss</span><Icon name="arrow" size={20} /></a>
+            <a href="#tjenester" class="btn btn-ghost"><span>Våre tjenester</span></a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-media" data-clip>
+        <div class="photo-frame" data-parallax>
+          <img src="/images/teknisk-rom.webp" width="1256" height="432" alt="Teknisk rom med slukkeanlegg, varmepumpe, varmtvannsbereder og isolerte rørføringer" fetchpriority="high" />
+        </div>
+        <figcaption class="photo-caption">
+          <span>Slukke-, varme- og sanitærinstallasjoner i teknisk rom.</span>
+          <span>Oslo · Akershus · Buskerud · Østfold</span>
+        </figcaption>
+      </figure>
+
+      <div class="facts" role="list">
+        <div class="fact" role="listitem" data-reveal style="--d:0">
+          <div class="fact-num"><span data-count="25">25</span><sup>+</sup></div>
+          <p>år med erfaring i bransjen</p>
+        </div>
+        <div class="fact" role="listitem" data-reveal style="--d:1">
+          <div class="fact-num"><span data-count="4">4</span></div>
+          <p>fylker: Oslo, Akershus, Buskerud og Østfold</p>
+        </div>
+        <div class="fact" role="listitem" data-reveal style="--d:2">
+          <div class="fact-num"><span data-count="8">8</span></div>
+          <p>fagområder – egne og i samarbeid med partnere</p>
+        </div>
+        <div class="fact" role="listitem" data-reveal style="--d:3">
+          <div class="fact-num">PRO<sup>+</sup>UTF</div>
+          <p>prosjektering og utførelse</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Om NRB -->
+  <section class="section" aria-labelledby="om-title">
+    <div class="container about-grid">
+      <p class="label" id="om-title">Om NRB</p>
+      <div class="about-body">
+        <p class="statement" data-words>
+          Vi jobber primært med store kommunale og private byggeprosjekter – fra prosjektering til ferdig utført installasjon.
+        </p>
+        <p class="regions-title" data-reveal>Der vi jobber</p>
+        <ul class="regions" aria-label="Områder vi dekker">
+          {regions.map((r, i) => (
+            <li class="region" data-reveal style={`--d:${i}`}>
+              <span class="region-name">{r}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="hq-note" data-reveal><Icon name="pin" size={20} /> Kontor i {company.address.join(', ')}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tjenester -->
+  <section class="section section-soft" id="tjenester" aria-labelledby="tj-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="label">Tjenester</p>
+          <h2 class="h2" id="tj-title">Om tjenester vi tilbyr</h2>
+          <p class="lead" style="margin-top:24px">NRB utfører et bredt spekter av rørleggertjenester og andre arbeider i samarbeid med samarbeidspartnere.</p>
+        </div>
+        <div class="legend" data-reveal style="--d:2" aria-label="Forklaring">
+          <div><span class="tag is-solid">PRO</span> Prosjektering – vi planlegger og dimensjonerer anlegget</div>
+          <div><span class="tag is-solid">UTF</span> Utførelse – vi monterer og ferdigstiller anlegget</div>
+        </div>
+      </div>
+
+      <div class="group-title" data-reveal>
+        <h3>Prosjektering og utførelse</h3>
+        <span>Egne fagområder</span>
+      </div>
+      <ul class="cards">
+        {ownServices.map((s, i) => (
+          <li class="card" data-reveal style={`--d:${i}`}>
+            <Icon name={s.icon} size={48} />
+            <h4>{s.title}</h4>
+            <p>{s.text}</p>
+            <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="rows">
+        <div class="group-title" data-reveal>
+          <h3>I samarbeid med partnere</h3>
+          <span>Totalteknisk leveranse</span>
+        </div>
+        <ul>
+          {partnerServices.map((s, i) => (
+            <li class="row" data-reveal style={`--d:${i}`}>
+              <Icon name={s.icon} size={40} />
+              <h4>{s.title}</h4>
+              <p>{s.text}</p>
+              <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Godkjenninger -->
+  <section class="section" aria-labelledby="cert-title">
+    <div class="container">
+      <div class="section-head">
+        <div data-reveal>
+          <p class="label">Godkjenninger</p>
+          <h2 class="h2" id="cert-title">Godkjent og sertifisert</h2>
+        </div>
+        <p class="lead muted" data-reveal style="--d:2">Godkjent for ansvarsrett og registrert i bransjens ordninger – dokumentasjon dere kan sjekke selv.</p>
+      </div>
+      <ul class="certs">
+        {certifications.map((c, i) => (
+          <li style="display:contents">
+            {c.href ? (
+              <a class="cert" href={c.href} target="_blank" rel="noopener" data-reveal style={`--d:${i}`}>
+                <span class="cert-logo"><img src={c.img} alt={c.name} width={c.w} height={c.h} loading="lazy" /></span>
+                <span class="cert-meta"><span>{c.name}</span><Icon name="external" size={18} /></span>
+              </a>
+            ) : (
+              <div class="cert" data-reveal style={`--d:${i}`}>
+                <span class="cert-logo"><img src={c.img} alt={c.name} width={c.w} height={c.h} loading="lazy" /></span>
+                <span class="cert-meta"><span>{c.name}</span></span>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Snarveier -->
+  <section class="section" style="padding-top:0" aria-label="Mer fra NRB">
+    <div class="container teasers">
+      <a href="/apenhetsloven/" class="teaser" data-reveal>
+        <div>
+          <Icon name="scale" size={44} />
+          <h3>Åpenhetsloven</h3>
+          <p>Hvordan vi arbeider med menneskerettigheter, anstendige arbeidsforhold og ansvarlige leverandører. Les redegjørelsen for 2025.</p>
+        </div>
+        <span class="teaser-foot"><span>Les redegjørelsen</span><span class="teaser-arrow"><Icon name="arrow" size={22} /></span></span>
+      </a>
+      <a href="/intranett/" class="teaser" data-reveal style="--d:1">
+        <div>
+          <Icon name="lock" size={44} />
+          <h3>For ansatte</h3>
+          <p>Snarvei til NRBs intranett for ansatte, med hjelp hvis innloggingen ikke fungerer.</p>
+        </div>
+        <span class="teaser-foot"><span>Gå til intranett</span><span class="teaser-arrow"><Icon name="arrow" size={22} /></span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="section section-navy" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="container contact-grid">
+      <div class="contact-title" data-reveal>
+        <h2 class="h2" id="kontakt-title">Kontakt oss i dag for å finne ut hvordan vi kan hjelpe deg!</h2>
+        <p>Har dere et byggeprosjekt i Oslo, Akershus, Buskerud eller Østfold? Ta kontakt for en prat om prosjektet.</p>
+      </div>
+      <div class="contact-actions" data-reveal style="--d:2">
+        <a href={`mailto:${company.email}`} class="btn btn-light"><span>Send e-post</span><Icon name="arrow" size={20} /></a>
+        <a href={company.phoneHref} class="btn btn-outline-light"><span>Ring {company.phone}</span></a>
+      </div>
+      <div class="contact-list">
+        <div class="contact-item" data-reveal style="--d:0">
+          <span class="k"><Icon name="phone" size={18} /> Telefon</span>
+          <a class="v link-line" href={company.phoneHref}>{company.phone}</a>
+        </div>
+        <div class="contact-item" data-reveal style="--d:1">
+          <span class="k"><Icon name="mail" size={18} /> E-post</span>
+          <a class="v link-line" href={`mailto:${company.email}`}>{company.email}</a>
+          <button type="button" class="copy-btn" data-copy={company.email}><Icon name="copy" size={16} /><span data-copy-label>Kopier adresse</span></button>
+        </div>
+        <div class="contact-item" data-reveal style="--d:2">
+          <span class="k"><Icon name="pin" size={18} /> Adresse</span>
+          <a class="v link-line" href={company.mapsHref} target="_blank" rel="noopener">{company.address[0]}<br />{company.address[1]}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

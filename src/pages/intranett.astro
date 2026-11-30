@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { company } from '../data/site';
+
+const host = new URL(company.intranet).host;
+// Snarveier: innhold nevnt i NRBs egen redegjørelse (QMS, etiske retningslinjer, varsling).
+const shortcuts = [
+  { icon: 'list', title: 'Kvalitetssystem (QMS)', text: 'Kontrollplaner, sjekklister og avvikssystem.' },
+  { icon: 'shield', title: 'Etiske retningslinjer', text: 'Krav om integritet, respekt for menneskerettigheter og anti-korrupsjon.' },
+  { icon: 'flag', title: 'Varsling', text: 'Meld fra om kritikkverdige forhold via etablerte rutiner.' },
+];
+---
+<Base title="Intranett – Norges Rørleggerbedrift AS" description="Snarvei til NRBs intranett for ansatte.">
+  <section class="page-hero">
+    <div class="container">
+      <ol class="crumbs" aria-label="Brødsmuler" data-reveal>
+        <li><a href="/" class="link-line">Hjem</a></li>
+        <li aria-current="page">Intranett</li>
+      </ol>
+      <div class="page-hero-grid">
+        <div data-reveal>
+          <h1 class="display">
+            <span class="split-line"><span style="--l:0">Intranett</span></span>
+            <span class="split-line"><span style="--l:1">for ansatte.</span></span>
+          </h1>
+          <p class="subtitle-langs" lang="en">For employees · <span lang="pl">Dla pracowników</span></p>
+        </div>
+        <p class="lead" data-reveal style="--d:2">
+          NRBs intranett ligger i Microsoft SharePoint. Logg inn med jobbkontoen din for å komme til dokumenter, rutiner og kvalitetssystem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Gå til intranett">
+    <div class="container">
+      <div class="portal">
+        <div class="portal-main" data-reveal>
+          <div>
+            <Icon name="lock" size={44} />
+            <h2>Åpne intranettet</h2>
+            <p>Du sendes videre til SharePoint og logger inn der. Siden åpnes i en ny fane, så denne siden blir liggende.</p>
+          </div>
+          <div>
+            <a href={company.intranet} class="btn btn-light" target="_blank" rel="noopener">
+              <span>Logg inn på intranett</span><Icon name="external" size={20} />
+            </a>
+            <p class="portal-dest"><Icon name="external" size={14} /> {host}</p>
+          </div>
+        </div>
+
+        <div class="portal-side">
+          {shortcuts.map((s, i) => (
+            <a href={company.intranet} class="shortcut" target="_blank" rel="noopener" data-reveal style={`--d:${i + 1}`}>
+              <Icon name={s.icon} size={36} />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+              <span class="go"><Icon name="external" size={20} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="help" data-reveal>
+        <div>
+          <h2 class="h3">Får du ikke logget inn?</h2>
+          <p class="muted" style="margin-top:10px">Ta kontakt med kontoret, så hjelper vi deg med tilgang til jobbkontoen.</p>
+        </div>
+        <div>
+          <div>
+            <p class="k">Telefon</p>
+            <a class="v link-line" href={company.phoneHref}>{company.phone}</a>
+          </div>
+          <div>
+            <p class="k">E-post</p>
+            <a class="v link-line" href={`mailto:${company.email}`}>{company.email}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
